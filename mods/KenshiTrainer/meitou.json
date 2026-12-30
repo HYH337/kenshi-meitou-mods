@@ -1,0 +1,6 @@
+{
+  "id": "KenshiTrainer",
+  "apiVersion": 11,
+  "assemblies": ["KenshiTrainer.dll"],
+  "entry": "KenshiTrainer.TrainerMod"
+}

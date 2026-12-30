@@ -1,0 +1,6 @@
+{
+  "id": "KenshiExecute",
+  "apiVersion": 11,
+  "assemblies": ["KenshiExecute.dll"],
+  "entry": "KenshiExecute.ExecuteMod"
+}

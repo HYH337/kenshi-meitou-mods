@@ -1,0 +1,6 @@
+{
+  "id": "KenshiHouse",
+  "apiVersion": 11,
+  "assemblies": ["KenshiHouse.dll"],
+  "entry": "KenshiHouse.HouseMod"
+}

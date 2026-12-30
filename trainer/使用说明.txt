@@ -1,0 +1,69 @@
+Kenshi 修改器（Meitou Launcher 版）
+=====================================
+需要 Meitou Launcher 启动的 Kenshi（原版 Steam Kenshi 无法使用）。
+实测可用版本：Meitou Launcher 1.31.0（Meitou 运行时 0.49.1）+ Kenshi 1.0.68 (Newland)。
+
+目录
+----
+trainer\KenshiTrainer.exe    控制面板（Win7 风格界面，双击运行；单文件，内置 mod）
+mods\KenshiTrainer\          Meitou 代码 mod 文件（KenshiTrainer.dll / meitou.json / KenshiTrainer.mod）
+src\                         源码（src\mod\TrainerMod.cs 是游戏内 mod，src\exe\TrainerUi.cs 是面板）
+
+使用方法
+--------
+1. 运行 KenshiTrainer.exe。
+   首次运行会自动查找 Kenshi 目录（读取 %LOCALAPPDATA%\Meitou\launcher.json 的 KenshiPath，
+   找不到时可点“选择游戏目录…”手动选择），然后：
+     - 把 mod 文件写入 <Kenshi>\mods\KenshiTrainer\
+     - 在 <Kenshi>\data\mods.cfg 末尾追加 KenshiTrainer.mod（首次修改前备份为 mods.cfg.bak_kenshitrainer）
+   状态区显示“Mod 已安装并启用（重启游戏后生效）”或“Mod 已是最新”。
+2. 通过 Meitou Launcher 启动游戏并进入存档。
+   如果安装 mod 时游戏已经在运行，需要先退出游戏再重新启动，mod 才会加载。
+3. 面板状态区显示“● 已连接游戏”后即可操作开关和按钮；
+   未连接时控件为禁用状态（灰掉）。
+
+功能
+----
+开关（滑块开关，持续生效）：
+  · 无敌模式（全队）
+      玩家所有小队成员受到的伤害归零（近战、弩箭、酸雨、火、毒都包括），
+      保留正常受伤动画和战斗，不会掉血、流血。
+  · 取消重量限制（全队）
+      玩家所有小队成员的负重上限 ×1001，负重惩罚（跑速、战斗、训练）消失，
+      背包想装多少装多少。
+  · 物品叠到 99（当前角色）
+      当前角色（打开物品栏的角色，或选中的角色）物品栏里数量 ≥ 2 的
+      物品堆叠数变为 99，并持续生效（用掉后会自动补回 99）。数量为 1 的物品不动。
+  · 训练 10 倍 / 训练 100 倍（当前选中角色）
+      当前选中角色获得的所有技能经验（战斗、训练假人、工作、潜行、
+      跑步等）放大 10 倍或 100 倍；切换选中角色后自动对新选中的角色生效。
+      两者互斥，一次只能开一种（开启一个会自动关闭另一个）。
+
+按钮（点一下立即执行一次）：
+  · 立即完成建筑
+      立即建完所有己方未完工工地（自动补满材料，不消耗材料）。
+  · 立即研究
+      立即完成当前正在研究的课题（研究队列里的第一个）。
+  · 加钱 +10000
+      玩家金钱 +10000，可重复点击。
+  · 修复溢出血量
+      把全队每个身体部位中超过上限的血量（例如旧版 MrAntiFun 修改器
+      遗留在存档里的 999999）夹回正常上限（MaxHp），不会给正常受伤的
+      角色加血。点完后存档保存即可把存档里的溢出值覆盖掉。
+  · 填满饱食度
+      一键把小队所有角色的饱食度填满（拉满到上限，不再受饥饿影响）。
+
+状态区显示：连接状态、玩家金钱、当前角色、正在研究的课题、最近一条操作结果。
+
+说明与注意
+----------
+· 面板 exe 用 .NET Framework 4.x WinForms 编写，Windows 自带运行库，无需另装环境。
+· 修改由游戏内的 Meitou 代码 mod（mods\KenshiTrainer\）通过游戏自身的模拟 API 完成，
+  不是内存修改，所以修改会正常随存档保存，也适用于 Meitou Launcher 启动的
+  Kenshi 1.0.68 (Newland) 游戏。
+· 面板与 mod 通过本机命名管道 MeitouKenshiTrainer_v1 通信。
+· 仅面向单人游戏；多人/服务器未测试。
+· 如果 Meitou Launcher 修改了 mod 列表导致 mod 未启用，重新打开一次 KenshiTrainer.exe
+  会把 KenshiTrainer.mod 重新追加到 data\mods.cfg。
+· 卸载：在 data\mods.cfg 删除 “KenshiTrainer.mod” 这一行（或在 Meitou Launcher 的
+  mod 列表里取消勾选 KenshiTrainer），再删除 mods\KenshiTrainer 文件夹即可。
